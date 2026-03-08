@@ -4,6 +4,8 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import type { Composer, Work } from '@/lib/types'
+import { useTranslation } from '@/lib/context/LanguageContext'
+import { getPeriodLabel } from '@/lib/utils/periodColors'
 
 interface SearchResultsData {
   composers: Composer[]
@@ -19,6 +21,7 @@ export function SearchBar() {
   const containerRef = useRef<HTMLDivElement>(null)
   const debounceRef = useRef<NodeJS.Timeout | undefined>(undefined)
   const router = useRouter()
+  const { t } = useTranslation()
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const search = useCallback(async (q: string) => {
@@ -67,7 +70,7 @@ export function SearchBar() {
       <div className="relative">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}
           className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-cream-400">
-          <circle cx={11} cy={11} r={8}/><path d="m21 21-4.35-4.35"/>
+          <circle cx={11} cy={11} r={8} /><path d="m21 21-4.35-4.35" />
         </svg>
         <input
           type="text"
@@ -75,7 +78,7 @@ export function SearchBar() {
           onChange={e => setQuery(e.target.value)}
           onFocus={() => hasResults && setIsOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder="Buscar compositores, obras..."
+          placeholder={t('search_placeholder')}
           className="w-full rounded-lg border border-navy-600 bg-navy-800 pl-9 pr-3 py-2 text-sm text-cream-100 placeholder:text-cream-400/50 focus:outline-none focus:border-amber-500 transition-colors"
         />
         {isLoading && (
@@ -87,7 +90,7 @@ export function SearchBar() {
         <div className="absolute top-full left-0 right-0 mt-1 rounded-lg border border-navy-600 bg-navy-800 shadow-xl overflow-hidden z-50 max-h-80 overflow-y-auto">
           {results!.composers.length > 0 && (
             <div>
-              <div className="px-3 py-1.5 text-xs font-medium text-cream-400 bg-navy-900">Compositores</div>
+              <div className="px-3 py-1.5 text-xs font-medium text-cream-400 bg-navy-900">{t('search_composers')}</div>
               {results!.composers.slice(0, 4).map(c => (
                 <Link key={c.id} href={`/composers/${c.id}`}
                   onClick={() => { setIsOpen(false); setQuery('') }}
@@ -96,7 +99,7 @@ export function SearchBar() {
                   <span className="text-amber-400 text-sm">♪</span>
                   <div>
                     <p className="text-sm text-cream-100">{c.name}</p>
-                    <p className="text-xs text-cream-400">{c.period?.name} · {c.nationality}</p>
+                    <p className="text-xs text-cream-400">{getPeriodLabel(c.period?.name)} · {c.nationality}</p>
                   </div>
                 </Link>
               ))}
@@ -104,7 +107,7 @@ export function SearchBar() {
           )}
           {results!.works.length > 0 && (
             <div>
-              <div className="px-3 py-1.5 text-xs font-medium text-cream-400 bg-navy-900">Obras</div>
+              <div className="px-3 py-1.5 text-xs font-medium text-cream-400 bg-navy-900">{t('search_works')}</div>
               {results!.works.slice(0, 4).map(w => (
                 <Link key={w.id} href={`/works/${w.id}`}
                   onClick={() => { setIsOpen(false); setQuery('') }}
@@ -113,7 +116,7 @@ export function SearchBar() {
                   <span className="text-cream-400 text-sm">♫</span>
                   <div>
                     <p className="text-sm text-cream-100">{w.title}</p>
-                    <p className="text-xs text-cream-400">{w.composer?.name} · {w.genre}</p>
+                    <p className="text-xs text-cream-400">{w.composer?.name} · {w.genre ? t(`genre_${w.genre.toLowerCase()}` as any) : ''}</p>
                   </div>
                 </Link>
               ))}
@@ -124,7 +127,7 @@ export function SearchBar() {
 
       {isOpen && query.length >= 2 && !hasResults && !isLoading && (
         <div className="absolute top-full left-0 right-0 mt-1 rounded-lg border border-navy-600 bg-navy-800 shadow-xl p-4 text-center text-sm text-cream-400 z-50">
-          Nenhum resultado para &ldquo;{query}&rdquo;
+          {t('search_no_results')}
         </div>
       )}
     </div>

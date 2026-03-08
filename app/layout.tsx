@@ -1,12 +1,18 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Inter, Playfair_Display, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { PlayerProvider } from '@/lib/context/PlayerContext'
+import { LanguageProvider } from '@/lib/context/LanguageContext'
 import { Header } from '@/components/layout/Header'
 import { PlayerBar } from '@/components/player/PlayerBar'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const inter = Inter({
+  variable: '--font-inter',
+  subsets: ['latin'],
+})
+
+const playfair = Playfair_Display({
+  variable: '--font-playfair',
   subsets: ['latin'],
 })
 
@@ -24,14 +30,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <PlayerProvider>
-          <Header />
-          <main id="main-content" className="min-h-screen pb-24">
-            {children}
-          </main>
-          <PlayerBar />
-        </PlayerProvider>
+      <body className={`${inter.variable} ${playfair.variable} ${geistMono.variable} antialiased`}>
+        <LanguageProvider>
+          <PlayerProvider>
+            <Header />
+            <main id="main-content" className="min-h-screen pb-24">
+              {children}
+            </main>
+            <PlayerBar />
+          </PlayerProvider>
+        </LanguageProvider>
       </body>
     </html>
   )

@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'upload.wikimedia.org' },
       { protocol: 'https', hostname: '*.supabase.co' },
       { protocol: 'https', hostname: 'musopen.org' },
+      { protocol: 'https', hostname: 'images.unsplash.com' },
     ],
   },
 }

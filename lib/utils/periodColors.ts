@@ -18,7 +18,24 @@ export const PERIOD_LABELS: string[] = [
   'Contemporary',
 ]
 
+// Tradução dos períodos para Português
+export const PERIOD_PT: Record<string, string> = {
+  Medieval:      'Medieval',
+  Renaissance:   'Renascimento',
+  Baroque:       'Barroco',
+  Classical:     'Clássico',
+  Romantic:      'Romântico',
+  Modern:        'Moderno',
+  Contemporary:  'Contemporâneo',
+}
+
 export function getPeriodColor(period: string | null | undefined): string {
   if (!period) return '#4b5563'
   return PERIOD_COLORS[period] ?? '#4b5563'
+}
+
+/** Retorna o nome do período em Português */
+export function getPeriodLabel(period: string | null | undefined): string {
+  if (!period) return ''
+  return PERIOD_PT[period] ?? period
 }

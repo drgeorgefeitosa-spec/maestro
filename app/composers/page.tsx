@@ -1,7 +1,8 @@
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import Image from 'next/image'
-import { getPeriodColor } from '@/lib/utils/periodColors'
+import { SafeImage } from '@/components/ui/SafeImage'
+import { getPeriodColor, getPeriodLabel } from '@/lib/utils/periodColors'
 import { Badge } from '@/components/ui/Badge'
 import type { Metadata } from 'next'
 import type { Composer } from '@/lib/types'
@@ -74,7 +75,7 @@ export default async function ComposersPage({ searchParams }: PageProps) {
                   : undefined
                 }
               >
-                {p.name}
+                {getPeriodLabel(p.name)}
               </Link>
             )
           })}
@@ -111,24 +112,15 @@ export default async function ComposersPage({ searchParams }: PageProps) {
                 ].join(' ')}
               >
                 {/* Avatar */}
-                <div className="relative h-16 w-16 sm:h-20 sm:w-20 overflow-hidden rounded-full ring-2 ring-navy-600 group-hover:ring-amber-500 transition-colors duration-200">
-                  {composer.image_url ? (
-                    <Image
-                      src={composer.image_url}
-                      alt={composer.name}
-                      fill
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div
-                      className="h-full w-full flex items-center justify-center text-2xl font-bold text-cream-100 select-none"
-                      style={{ background: `${color}33` }}
-                      aria-hidden="true"
-                    >
-                      {composer.name.charAt(0)}
-                    </div>
-                  )}
-                </div>
+                <SafeImage
+                  src={composer.image_url}
+                  alt={composer.name}
+                  fallbackText={composer.name.charAt(0)}
+                  fallbackColor={color}
+                  fill
+                  containerClassName="relative h-16 w-16 sm:h-20 sm:w-20 overflow-hidden rounded-full ring-2 ring-navy-600 group-hover:ring-amber-500 transition-colors duration-200"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                />
 
                 {/* Info */}
                 <div className="space-y-1 w-full">
@@ -141,7 +133,7 @@ export default async function ComposersPage({ searchParams }: PageProps) {
                   </p>
                   {p && (
                     <Badge variant="period" color={color} className="text-[10px]">
-                      {p.name}
+                      {getPeriodLabel(p.name)}
                     </Badge>
                   )}
                 </div>

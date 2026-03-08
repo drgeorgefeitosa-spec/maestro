@@ -2,9 +2,11 @@ import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { getPeriodColor } from '@/lib/utils/periodColors'
+import { SafeImage } from '@/components/ui/SafeImage'
+import { getPeriodColor, getPeriodLabel } from '@/lib/utils/periodColors'
 import { Badge } from '@/components/ui/Badge'
 import { WorkListClient } from '@/components/works/WorkListClient'
+import { BioToggle } from '@/components/composers/BioToggle'
 import type { Metadata } from 'next'
 import type { Work } from '@/lib/types'
 
@@ -90,35 +92,24 @@ export default async function ComposerPage({ params }: PageProps) {
 
         {/* Portrait */}
         <div className="shrink-0 flex justify-center sm:justify-start">
-          <div
-            className="relative h-32 w-32 sm:h-40 sm:w-40 overflow-hidden rounded-2xl ring-4"
+          <SafeImage
+            src={composer.image_url}
+            alt={`Retrato de ${composer.name}`}
+            fallbackText={composer.name.charAt(0)}
+            fallbackColor={color}
+            fill
+            priority
+            containerClassName="relative h-32 w-32 sm:h-40 sm:w-40 overflow-hidden rounded-2xl ring-4"
+            className="object-cover transition-transform duration-700 hover:scale-105"
             style={{ borderColor: color + '55' }}
-          >
-            {composer.image_url ? (
-              <Image
-                src={composer.image_url}
-                alt={`Retrato de ${composer.name}`}
-                fill
-                className="object-cover"
-                priority
-              />
-            ) : (
-              <div
-                className="h-full w-full flex items-center justify-center text-5xl font-bold text-cream-100 select-none"
-                style={{ background: `${color}22` }}
-                aria-hidden="true"
-              >
-                {composer.name.charAt(0)}
-              </div>
-            )}
-          </div>
+          />
         </div>
 
         {/* Info */}
         <div className="space-y-3 text-center sm:text-left">
           <div>
             {period && (
-              <Badge variant="period" color={color} className="mb-2">{period.name}</Badge>
+              <Badge variant="period" color={color} className="mb-2">{getPeriodLabel(period?.name)}</Badge>
             )}
             <h1 className="text-3xl sm:text-4xl font-bold text-cream-100 leading-tight">
               {composer.name}
@@ -132,11 +123,7 @@ export default async function ComposerPage({ params }: PageProps) {
             </p>
           </div>
 
-          {composer.bio && (
-            <p className="max-w-2xl text-sm sm:text-base text-cream-300 leading-relaxed">
-              {composer.bio}
-            </p>
-          )}
+          <BioToggle bioPt={(composer as any).bio_pt ?? null} bioEn={composer.bio ?? null} />
 
           {composer.wikipedia_url && (
             <a
@@ -146,7 +133,7 @@ export default async function ComposerPage({ params }: PageProps) {
               className={`inline-flex items-center gap-1.5 text-sm text-amber-400 hover:text-amber-300 transition-colors ${FOCUS_RING} rounded`}
             >
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5" aria-hidden="true">
-                <path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5C3.9 5 3 5.9 3 7v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-5h-2v5H5V7h5V5H5z"/>
+                <path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zM5 5C3.9 5 3 5.9 3 7v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-5h-2v5H5V7h5V5H5z" />
               </svg>
               Wikipedia
               <span className="sr-only">(abre em nova aba)</span>

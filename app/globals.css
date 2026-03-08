@@ -7,23 +7,23 @@
 
   /* Navy escuro — fundo principal */
   --color-navy-950: #05080f;
-  --color-navy-900: #0a0f1e;
+  --color-navy-900: #0B1220;
   --color-navy-800: #111827;
   --color-navy-700: #1a2535;
   --color-navy-600: #243046;
 
   /* Creme — texto principal */
-  --color-cream-50:  #fefdf8;
-  --color-cream-100: #faf8ef;
-  --color-cream-200: #f5f0db;
-  --color-cream-300: #ede3c0;
-  --color-cream-400: #e0d09e;
+  --color-cream-50:  #fefefe;
+  --color-cream-100: #F2F2F2;
+  --color-cream-200: #e0e4ed;
+  --color-cream-300: #c8cedc;
+  --color-cream-400: #A7B0C0;
 
   /* Âmbar — accent / destaque */
   --color-amber-300: #fcd34d;
-  --color-amber-400: #fbbf24;
-  --color-amber-500: #f59e0b;
-  --color-amber-600: #d97706;
+  --color-amber-400: #F5B942;
+  --color-amber-500: #e09e2a;
+  --color-amber-600: #c4871a;
 
   /* Períodos musicais */
   --color-period-medieval:     #78350f;
@@ -34,13 +34,14 @@
   --color-period-modern:       #047857;
   --color-period-contemporary: #374151;
 
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-playfair);
 }
 
 :root {
-  --background: #0a0f1e;
-  --foreground: #faf8ef;
+  --background: #0B1220;
+  --foreground: #F2F2F2;
 }
 
 body {
@@ -53,11 +54,10 @@ body {
 
 /* ── Focus ring global (acessibilidade por teclado) ─────────────────────────── */
 :focus-visible {
-  outline: 2px solid #fbbf24;
+  outline: 2px solid #F5B942;
   outline-offset: 2px;
 }
 
-/* Remove outline padrão apenas se focus-visible estiver presente */
 :focus:not(:focus-visible) {
   outline: none;
 }
@@ -70,10 +70,10 @@ body {
   border-radius: 3px;
   transition: background 0.2s ease;
 }
-::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
+::-webkit-scrollbar-thumb:hover { background: #F5B942; }
 
 /* ── Seleção de texto ────────────────────────────────────────────────────────── */
-::selection { background: #fbbf24; color: #111827; }
+::selection { background: #F5B942; color: #0B1220; }
 
 /* ── Skeleton shimmer personalizado ─────────────────────────────────────────── */
 @keyframes shimmer {
@@ -95,4 +95,10 @@ body {
     from { opacity: 0; transform: translateY(4px); }
     to   { opacity: 1; transform: translateY(0); }
   }
+}
+
+/* ── Scroll horizontal suave ─────────────────────────────────────────────────── */
+.scroll-smooth-x {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
 }
