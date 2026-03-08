@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
+  /* ── Paleta Maestro ── */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  /* Navy escuro — fundo principal */
+  --color-navy-950: #05080f;
+  --color-navy-900: #0a0f1e;
+  --color-navy-800: #111827;
+  --color-navy-700: #1a2535;
+  --color-navy-600: #243046;
+
+  /* Creme — texto principal */
+  --color-cream-50:  #fefdf8;
+  --color-cream-100: #faf8ef;
+  --color-cream-200: #f5f0db;
+  --color-cream-300: #ede3c0;
+  --color-cream-400: #e0d09e;
+
+  /* Âmbar — accent / destaque */
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+
+  /* Períodos musicais */
+  --color-period-medieval:     #78350f;
+  --color-period-renaissance:  #92400e;
+  --color-period-baroque:      #7c3aed;
+  --color-period-classical:    #1d4ed8;
+  --color-period-romantic:     #b91c1c;
+  --color-period-modern:       #047857;
+  --color-period-contemporary: #374151;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #0a0f1e;
+  --foreground: #faf8ef;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Focus ring global (acessibilidade por teclado) ─────────────────────────── */
+:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+/* Remove outline padrão apenas se focus-visible estiver presente */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Scrollbar estilizada ────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #111827; }
+::-webkit-scrollbar-thumb {
+  background: #243046;
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
+
+/* ── Seleção de texto ────────────────────────────────────────────────────────── */
+::selection { background: #fbbf24; color: #111827; }
+
+/* ── Skeleton shimmer personalizado ─────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { opacity: 0.35; }
+  50%  { opacity: 0.7; }
+  100% { opacity: 0.35; }
+}
+
+.skeleton-shimmer {
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* ── Transições de página ────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-in {
+    animation: fade-in 0.2s ease-out;
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
 }
