@@ -26,14 +26,14 @@ export function PeriodsSection() {
       >
         {t('section_periods')}
       </h2>
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3">
         {PERIODS.map(({ key, dbName, labelKey, descKey }) => {
           const color = PERIOD_COLORS[key] ?? '#4b5563'
           return (
             <Link
               key={key}
               href={`/composers?period=${encodeURIComponent(dbName)}`}
-              className="group relative flex flex-col justify-end overflow-hidden rounded-2xl p-4 min-h-[140px] sm:min-h-[160px] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="group relative flex flex-col justify-end overflow-hidden rounded-2xl p-3 sm:p-4 min-h-[110px] sm:min-h-[140px] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               style={{
                 backgroundColor: `${color}15`,
                 border: `1px solid ${color}40`

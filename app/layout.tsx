@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LanguageProvider>
           <PlayerProvider>
             <Header />
-            <main id="main-content" className="min-h-screen pb-24">
+            <main id="main-content" className="min-h-dvh pb-28 sm:pb-24">
               {children}
             </main>
             <PlayerBar />

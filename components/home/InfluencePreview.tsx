@@ -26,26 +26,22 @@ export function InfluencePreview() {
       </p>
 
       {/* Chain visual */}
-      <div className="flex items-center gap-2 sm:gap-4 flex-wrap mb-8">
+      <div className="flex items-center justify-between sm:justify-start sm:gap-4 mb-8">
         {CHAIN.map((node, i) => (
-          <div key={node.name} className="flex items-center gap-2 sm:gap-4">
-            <div className="flex flex-col items-center gap-2">
+          <div key={node.name} className="flex items-center gap-2 sm:gap-4 shrink-0">
+            <div className="flex flex-col items-center gap-1.5">
               <div
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center font-bold text-sm text-white shadow-lg"
+                className="w-11 h-11 sm:w-14 sm:h-14 rounded-full flex items-center justify-center font-bold text-sm text-white shadow-lg"
                 style={{ background: `${node.color}33`, border: `2px solid ${node.color}66` }}
               >
                 <span style={{ color: node.color }}>{node.name.charAt(0)}</span>
               </div>
-              <span className="text-[10px] sm:text-xs text-cream-300 font-medium text-center leading-tight max-w-[60px] sm:max-w-none">
+              <span className="text-[10px] sm:text-xs text-cream-300 font-medium text-center leading-tight w-14 sm:w-auto">
                 {node.name}
               </span>
             </div>
             {i < CHAIN.length - 1 && (
-              <svg
-                viewBox="0 0 24 12"
-                className="w-6 h-3 sm:w-8 sm:h-4 shrink-0"
-                aria-hidden="true"
-              >
+              <svg viewBox="0 0 24 12" className="w-5 h-3 sm:w-8 sm:h-4 shrink-0 opacity-70" aria-hidden="true">
                 <path d="M0 6 L18 6 M14 2 L22 6 L14 10" stroke="#F5B942" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             )}

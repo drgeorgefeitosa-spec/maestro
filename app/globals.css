@@ -102,3 +102,22 @@ body {
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
 }
+
+/* ── Scrollbar oculta (scroll horizontal de cards) ───────────────────────────── */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* ── Safe area (iPhone notch + home bar) ─────────────────────────────────────── */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* ── Player fixo com safe area no iOS ───────────────────────────────────────── */
+.player-bar-safe {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+/* ── Viewport dinâmica (evita colapso com barra de endereço mobile) ──────────── */
+.h-dvh { height: 100dvh; }
+.min-h-dvh { min-height: 100dvh; }

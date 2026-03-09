@@ -7,7 +7,7 @@ import Image from 'next/image'
 import { SafeImage } from '@/components/ui/SafeImage'
 
 // Classes reutilizáveis para botões do player
-const PLAYER_BTN = 'text-cream-400 hover:text-cream-100 active:text-cream-100 p-1.5 rounded-full hover:bg-navy-700 active:bg-navy-600 active:scale-95 transition-all duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400'
+const PLAYER_BTN = 'text-cream-400 hover:text-cream-100 active:text-cream-100 p-2.5 rounded-full hover:bg-navy-700 active:bg-navy-600 active:scale-95 transition-all duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400'
 
 export function PlayerBar() {
   const {
@@ -21,8 +21,8 @@ export function PlayerBar() {
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-navy-700 bg-navy-900/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-screen-xl items-center gap-4 px-4 py-3">
+    <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-navy-700 bg-navy-900/95 backdrop-blur-md player-bar-safe">
+      <div className="mx-auto flex max-w-screen-xl items-center gap-2 sm:gap-4 px-3 sm:px-4 py-2 sm:py-3">
 
         {/* Now Playing */}
         <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -38,7 +38,7 @@ export function PlayerBar() {
             />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-medium text-cream-100 max-w-[140px] sm:max-w-none">
+            <p className="truncate text-xs sm:text-sm font-medium text-cream-100 max-w-[110px] sm:max-w-none">
               {currentTrack.title}
             </p>
             {currentTrack.composer && (
@@ -97,7 +97,7 @@ export function PlayerBar() {
           </div>
 
           {/* Progress */}
-          <div className="flex items-center gap-2 w-56 sm:w-72">
+          <div className="flex items-center gap-1.5 sm:gap-2 w-36 sm:w-56 md:w-72">
             <span className="text-xs text-cream-400 tabular-nums w-8 text-right">
               {formatDuration(currentTime)}
             </span>
